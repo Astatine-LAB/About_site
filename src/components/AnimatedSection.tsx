@@ -27,37 +27,37 @@ const animationClassNames: Record<
     }
 > = {
     'fade-up': {
-        hidden: 'translate-y-14 opacity-0 blur-sm',
-        visible: 'translate-y-0 opacity-100 blur-0',
+        hidden: 'translate-y-6 opacity-0',
+        visible: 'translate-y-0 opacity-100',
     },
     'slide-left': {
-        hidden: 'translate-x-14 opacity-0 blur-sm',
-        visible: 'translate-x-0 opacity-100 blur-0',
+        hidden: 'translate-x-8 opacity-0',
+        visible: 'translate-x-0 opacity-100',
     },
     'slide-right': {
-        hidden: '-translate-x-14 opacity-0 blur-sm',
-        visible: 'translate-x-0 opacity-100 blur-0',
+        hidden: '-translate-x-8 opacity-0',
+        visible: 'translate-x-0 opacity-100',
     },
     zoom: {
-        hidden: 'translate-y-8 scale-95 opacity-0 blur-sm',
-        visible: 'translate-y-0 scale-100 opacity-100 blur-0',
+        hidden: 'translate-y-5 scale-[0.97] opacity-0',
+        visible: 'translate-y-0 scale-100 opacity-100',
     },
     block: {
-        hidden: 'translate-y-10 scale-[0.96] opacity-0 blur-sm [clip-path:inset(0_0_100%_0)]',
-        visible: 'translate-y-0 scale-100 opacity-100 blur-0 [clip-path:inset(0_0_0_0)]',
+        hidden: 'translate-y-6 scale-[0.98] opacity-0',
+        visible: 'translate-y-0 scale-100 opacity-100',
     },
 };
 
 /**
- * 뷰포트에 진입한 콘텐츠를 스크롤 애니메이션으로 노출합니다.
+ * 뷰포트에 진입한 콘텐츠를 부드러운 스크롤 애니메이션으로 노출합니다.
  */
 export default function AnimatedSection({
     children,
     className,
     delay = 0,
-    duration = 850,
-    rootMargin = '0px 0px -12% 0px',
-    threshold = 0.16,
+    duration = 520,
+    rootMargin = '0px 0px -4% 0px',
+    threshold = 0.05,
     variant = 'fade-up',
 }: AnimatedSectionProps) {
     const [ref, isVisible] = useIntersectionObserver({ threshold, rootMargin });
@@ -67,7 +67,7 @@ export default function AnimatedSection({
         <div
             ref={ref}
             className={cn(
-                'transform-gpu transition-[opacity,transform,filter,clip-path] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:blur-0 motion-reduce:transition-none motion-reduce:[clip-path:inset(0_0_0_0)]',
+                'transform-gpu transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none',
                 isVisible ? animationClasses.visible : animationClasses.hidden,
                 className
             )}

@@ -1,14 +1,12 @@
 import { cn } from '@/lib/utils';
 
 type SectionHeaderAlign = 'left' | 'center';
-type SectionHeaderTone = 'light' | 'dark';
 
 interface SectionHeaderProps {
     eyebrow: string;
     title: string;
     description?: string;
     align?: SectionHeaderAlign;
-    tone?: SectionHeaderTone;
     className?: string;
 }
 
@@ -17,70 +15,43 @@ const alignmentClassNames: Record<SectionHeaderAlign, string> = {
     center: 'mx-auto text-center',
 };
 
-const toneClassNames: Record<
-    SectionHeaderTone,
-    {
-        eyebrow: string;
-        title: string;
-        description: string;
-    }
-> = {
-    light: {
-        eyebrow: 'text-black',
-        title: 'text-black',
-        description: 'text-black/65',
-    },
-    dark: {
-        eyebrow: 'text-white',
-        title: 'text-white',
-        description: 'text-white/70',
-    },
-};
-
 /**
- * 일관된 여백과 톤을 가진 섹션 제목 블록을 렌더링합니다.
+ * 다크 모노크롬 에디토리얼 톤의 섹션 헤더 블록을 렌더링합니다.
  */
 export default function SectionHeader({
     eyebrow,
     title,
     description,
     align = 'left',
-    tone = 'light',
     className,
 }: SectionHeaderProps) {
-    const colors = toneClassNames[tone];
-
     return (
         <div
             className={cn(
-                'max-w-4xl',
+                'max-w-3xl',
                 alignmentClassNames[align],
                 className
             )}
         >
-            <p
+            <div
                 className={cn(
-                    'mb-3 text-xs font-bold uppercase',
-                    colors.eyebrow
+                    'mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface/65 px-3 py-1 backdrop-blur-sm',
+                    align === 'center' && 'mx-auto'
                 )}
             >
-                {eyebrow}
-            </p>
-            <h2
-                className={cn(
-                    'text-keep text-3xl font-bold leading-tight md:text-4xl',
-                    colors.title
-                )}
-            >
+                <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-silver shadow-[0_0_8px_rgba(255,255,255,0.75)]"
+                />
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver">
+                    {eyebrow}
+                </p>
+            </div>
+            <h2 className="text-keep font-display text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-bone sm:text-4xl lg:text-[2.75rem]">
                 {title}
             </h2>
             {description ? (
-                <p
-                    className={cn(
-                        'text-keep mt-5 text-base leading-7 md:text-lg',
-                        colors.description
-                    )}
-                >
+                <p className="text-keep mt-4 text-base leading-7 text-mist sm:text-lg">
                     {description}
                 </p>
             ) : null}

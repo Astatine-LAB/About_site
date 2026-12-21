@@ -84,6 +84,13 @@ const useIntersectionObserver = (
             };
         }
 
+        const rect = currentRef.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < viewportHeight && rect.bottom > 0) {
+            setIsVisible(true);
+            return;
+        }
+
         const observer = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) {
                 return;
